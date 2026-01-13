@@ -1,0 +1,644 @@
+:root {
+    --direct-color: #8b5cf6; /* Purple */
+    --indirect-color: #06b6d4; /* Teal */
+    --bg-card: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+}
+
+.student-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 15px;
+}
+
+.student-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    border: 1px solid #e2e8f0;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.stats-info span {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.stats-info small {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.balance {
+    font-family: 'Courier New', monospace; /* Monospace for numbers looks cleaner */
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+/* Progress Bar Styling */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-fill.direct { background: var(--direct-color); }
+.progress-fill.indirect { background: var(--indirect-color); }
+
+.log-session-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    background: #f8fafc;
+    color: var(--text-main);
+    font-weight: 600;
+    border: 1px dashed #cbd5e1;
+    cursor: pointer;
+}
+:root {
+    --direct-color: #7c3aed;
+    --indirect-color: #0891b2;
+    --bg-main: #f8fafc;
+    --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+/* The Grid Container */
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.student-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 16px;
+    border: 1px solid #f1f5f9;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--card-shadow);
+    position: relative;
+}
+
+/* Hover effect for desktop */
+.student-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.card-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+/* Compact Stats */
+.stat-box {
+    margin-top: 12px;
+}
+
+.stat-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 4px;
+}
+
+.remaining-val {
+    color: #0f172a;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Thin, beautiful progress bars */
+.progress-container {
+    height: 6px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Minimalist Button */
+.log-btn {
+    width: 100%;
+    background: #fdfdfd;
+    border: 1.5px solid #e2e8f0;
+    padding: 8px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.log-btn:active {
+    background: #f1f5f9;
+    transform: scale(0.98);
+}
+
+
+body {
+    background-color: #f0f4f8; /* Soft blue-grey background */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Floating Action Button (FAB) */
+.fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #7c3aed, #4f46e5);
+    color: white;
+    border-radius: 50%;
+    border: none;
+    font-size: 30px;
+    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.2s;
+}
+
+.fab:hover { transform: scale(1.1); }
+
+/* Modal Overlay (Background Blur) */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+}
+
+/* Modern Modal Box */
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 24px;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h2 { margin: 0; font-size: 1.25rem; }
+
+.input-group { margin-bottom: 16px; }
+.input-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #64748b; margin-bottom: 4px; }
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+}
+
+.input-row { display: flex; gap: 12px; }
+
+.save-btn {
+    width: 100%;
+    padding: 14px;
+    background: #0f172a;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Floating Action Button (FAB) */
+.fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    color: white;
+    border-radius: 50%;
+    border: none;
+    font-size: 32px;
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+    cursor: pointer;
+    z-index: 999;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fab:active { transform: scale(0.9); }
+
+/* Modal Background Overlay */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(5px); /* Blurs the cards behind the popup */
+    z-index: 1000;
+}
+
+/* The Modal Box */
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    margin: 15vh auto;
+    padding: 24px;
+    border-radius: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* Modern Input Styling */
+.input-group { margin-bottom: 15px; flex: 1; }
+.input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 16px; /* Prevents auto-zoom on iPhone */
+    box-sizing: border-box;
+}
+
+.input-row { display: flex; gap: 15px; }
+
+.save-btn {
+    width: 100%;
+    padding: 15px;
+    background: #1e293b;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* Clean Header with Close Button */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.close-btn {
+    background: #f1f5f9;
+    border: none;
+    color: #64748b;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.close-btn:hover {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+/* Premium Log Session Button */
+.log-action-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    background: white;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    color: #475569;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.log-action-btn:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+/* Stat Text Styling */
+.stat-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    margin-bottom: 6px;
+}
+
+.remaining-text.purple { color: #7c3aed; }
+.remaining-text.teal { color: #0891b2; }
+
+/* The grey background track */
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background-color: #f1f5f9; /* Make sure this is a light color */
+    border-radius: 10px;
+    overflow: hidden; /* This keeps the fill inside the rounded corners */
+    margin-top: 5px;
+}
+
+/* The actual moving bar */
+.fill {
+    height: 100%;
+    transition: width 0.4s ease-out; /* This makes the bar "slide" when updated */
+}
+
+.fill.purple { background-color: #7c3aed; }
+.fill.teal { background-color: #0891b2; }
+
+/* Progress Bar Colors */
+.fill.purple { background-color: #7c3aed; }
+.fill.teal   { background-color: #0891b2; }
+
+/* The new status colors */
+.fill.warning { 
+    background-color: #f59e0b; /* Bright Orange */
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.4); 
+}
+
+.fill.danger { 
+    background-color: #ef4444; /* Alert Red */
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+/* Add this to your existing CSS */
+.fill.danger {
+    background-color: #ef4444 !important; /* Force Red */
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+/* Ensure the text matches the danger state */
+.remaining-text.danger {
+    color: #ef4444;
+    font-weight: 800;
+}
+
+.time-chips {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.chip {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1.5px solid #e2e8f0;
+    background: white;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.chip:hover, .chip.active {
+    background: #7c3aed;
+    color: white;
+    border-color: #7c3aed;
+}
+
+/* Style for the date input to match the rest of the app */
+#logDate {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    font-family: inherit;
+    margin-bottom: 10px;
+}
+
+/* Styling the Select Dropdown */
+#logType {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    background-color: #ffffff;
+    font-size: 1rem;
+    color: #1e293b;
+    font-family: inherit;
+    cursor: pointer;
+    
+    /* Removes default browser arrow */
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    
+    /* Adds a custom modern arrow icon */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    
+    transition: all 0.2s ease;
+}
+
+/* Hover and Focus States */
+#logType:hover {
+    border-color: #cbd5e1;
+}
+
+#logType:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+/* Styling the options inside the dropdown */
+#logType option {
+    padding: 10px;
+    background-color: white;
+    color: #1e293b;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content {
+    animation: slideUp 0.3s ease-out;
+}
+
+
+.school-card {
+    background: white;
+    padding: 24px;
+    border-radius: 20px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.school-card:hover {
+    border-color: #7c3aed;
+    background: #f8fafc;
+}
+
+.school-info h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #1e293b;
+}
+
+.student-count {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.school-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.school-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.school-card:hover {
+    transform: translateY(-5px);
+    border-color: #7c3aed;
+}
+
+.school-card h2 {
+    margin: 0 0 10px 0;
+    color: #1e293b;
+    font-size: 1.4rem;
+}
+
+.badge-count {
+    background: #f1f5f9;
+    color: #64748b;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 10px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.back-btn {
+    background: #f1f5f9;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    color: #4f46e5;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.back-btn:hover {
+    background: #e0e7ff;
+}
+
+.header-nav h1 {
+    font-size: 1.25rem;
+    margin: 0;
+    color: #1e293b;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #94a3b8;
+    background: #ffffff;
+    border: 2px dashed #e2e8f0;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+.header-text h1 { margin: 0; font-size: 1.4rem; }
+.header-text p { margin: 0; font-size: 0.85rem; color: #64748b; }
